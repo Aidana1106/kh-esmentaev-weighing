@@ -25,12 +25,13 @@ import statistics
 import time
 from pathlib import Path
 
+import numpy as np
 import requests
 import torch
 from PIL import Image
 
 from baseline import decode7, tesseract
-from common import load, normalize_label, to_input
+from common import load, locate, normalize_label, to_input
 from synth import sample
 from train import Net, predict
 
@@ -85,7 +86,10 @@ def make_cnn():
     def run(img):
         text, conf = predict(model, to_input(img))
         text = text.lstrip("0") or ("0" if text else "")
-        return (text if text and conf >= thr else None), {"text": text, "conf": round(conf, 4), "threshold": thr}
+        found = locate(img) is not None
+        mean = [round(float(v)) for v in np.asarray(img.convert("RGB")).reshape(-1, 3).mean(0)]
+        return (text if text and conf >= thr else None), {"text": text, "conf": round(conf, 4), "found": found,
+                                                          "mean_rgb": mean}
     return run
 
 
@@ -94,16 +98,24 @@ def vlm(img: Image.Image):
     im = img.copy()
     im.thumbnail((1024, 1024))
     im.save(buf, "JPEG", quality=90)
-    r = requests.post(f"{OLLAMA}/api/chat", timeout=900, json={
-        "model": VLM, "stream": False, "format": "json", "options": {"temperature": 0, "seed": 12},
-        "messages": [{"role": "user", "content": VLM_PROMPT, "images": [base64.b64encode(buf.getvalue()).decode()]}]})
-    r.raise_for_status()
+    try:
+        r = _vlm_call(buf)
+    except requests.RequestException as e:          # сбой сервера модели – считаем «не ответила»
+        return None, {"error": str(e)[:200]}
     raw = r.json()["message"]["content"]
     try:
         d = "".join(c for c in str(json.loads(raw).get("digits", "")) if c.isdigit()).lstrip("0")
     except (json.JSONDecodeError, AttributeError):
         d = ""
     return (d or None), {"raw": raw}
+
+
+def _vlm_call(buf):
+    r = requests.post(f"{OLLAMA}/api/chat", timeout=900, json={
+        "model": VLM, "stream": False, "format": "json", "options": {"temperature": 0, "seed": 12},
+        "messages": [{"role": "user", "content": VLM_PROMPT, "images": [base64.b64encode(buf.getvalue()).decode()]}]})
+    r.raise_for_status()
+    return r
 
 
 def metrics(rows):

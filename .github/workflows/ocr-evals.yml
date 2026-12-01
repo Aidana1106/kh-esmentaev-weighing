@@ -40,9 +40,10 @@ jobs:
       - name: Прогон
         working-directory: ocr
         run: |
-          python eval.py --vlm --hf 300
+          python eval.py --vlm --hf 300 || { tail -40 /tmp/ollama.log; exit 1; }
           echo "===== results.json ====="; cat results.json; echo
           for f in raw/*.jsonl; do echo "===== $f ====="; cat "$f"; done
+          echo "===== ollama.log ====="; grep -iE "error|panic|out of memory" /tmp/ollama.log | tail -20 || true
 
       - uses: actions/upload-artifact@v4
         with:
