@@ -71,6 +71,9 @@
           <div class="field">
             <label class="field-label" for="grossInput"><span data-i18n="gross">Брутто</span>, <span data-i18n="kg">кг</span></label>
             <input id="grossInput" type="number" inputmode="numeric" min="1" max="100000" step="1" required>
+            <!-- ИИ-функция «Вес с фото табло» (#63, ADR-004): распознаёт на телефоне, без интернета -->
+            <button id="photoBtn" class="photo-btn" type="button"><span aria-hidden="true">📷</span> <span data-i18n="photo_btn">С фото табло</span></button>
+            <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
             <p class="error-text" data-error-for="gross_kg"></p>
           </div>
           <div class="field">
@@ -79,6 +82,14 @@
             <p class="hint tare-hint"><span id="tareHint">по машине</span>
               <button id="tareEditBtn" class="link-btn inline" type="button" data-i18n="change">изменить</button></p>
             <p class="error-text" data-error-for="tare_kg"></p>
+          </div>
+        </div>
+
+        <div id="ocrResult" class="ocr-result" hidden aria-live="polite">
+          <canvas id="ocrPreview" width="240" height="60"></canvas>
+          <div>
+            <p id="ocrText"></p>
+            <p class="hint" data-i18n="ocr_note">Распознано ИИ на телефоне. Сверьте с табло перед сохранением.</p>
           </div>
         </div>
 
@@ -211,6 +222,7 @@
 <script src="/i18n.js"></script>
 <script src="/outbox.js"></script>
 <script src="/weightcheck.js"></script>
+<script src="/scale-ocr.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

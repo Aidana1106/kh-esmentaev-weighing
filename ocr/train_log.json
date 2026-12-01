@@ -1,0 +1,53 @@
+{
+ "params": 151307,
+ "epochs": [
+  {
+   "epoch": 1,
+   "loss": 0.0097,
+   "val_exact": 0.988,
+   "sec": 1227
+  },
+  {
+   "epoch": 2,
+   "loss": 0.0125,
+   "val_exact": 0.987,
+   "sec": 1327
+  },
+  {
+   "epoch": 3,
+   "loss": 0.0136,
+   "val_exact": 0.986,
+   "sec": 1428
+  },
+  {
+   "epoch": 4,
+   "loss": 0.0091,
+   "val_exact": 0.986,
+   "sec": 1530
+  },
+  {
+   "epoch": 5,
+   "loss": 0.0066,
+   "val_exact": 0.9875,
+   "sec": 1632
+  },
+  {
+   "epoch": 6,
+   "loss": 0.0045,
+   "val_exact": 0.988,
+   "sec": 1733
+  },
+  {
+   "epoch": 7,
+   "loss": 0.0026,
+   "val_exact": 0.9875,
+   "sec": 1837
+  },
+  {
+   "epoch": 8,
+   "loss": 0.0019,
+   "val_exact": 0.988,
+   "sec": 1940
+  }
+ ]
+}

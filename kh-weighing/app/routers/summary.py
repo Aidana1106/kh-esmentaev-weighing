@@ -65,7 +65,8 @@ def season_summary(
 def weight_check_summary(
     days: int = 7, _: User = Depends(require_admin), conn: Connection = Depends(get_conn),
 ):
-    """Мониторинг проверки веса (ADR-003) для отчёта PM: сколько предупреждений, сколько подтверждено,
+    """Мониторинг проверки веса (ADR-003) и веса с фото (ADR-004) для отчёта PM:
+    сколько предупреждений, сколько подтверждено,
     сколько рейсов всё равно исправили после сохранения (бизнес-метрика)."""
     if not 1 <= days <= 366:
         raise ApiError(422, "bad_days", "Период от 1 до 366 дней", field="days")
@@ -75,7 +76,11 @@ def weight_check_summary(
                count(*) FILTER (WHERE weight_warning IS NOT NULL)::int AS warned,
                count(*) FILTER (WHERE weight_confirmed)::int AS confirmed,
                count(*) FILTER (WHERE is_corrected)::int AS corrected,
-               count(*) FILTER (WHERE is_corrected AND weight_warning IS NULL)::int AS corrected_without_warning
+               count(*) FILTER (WHERE is_corrected AND weight_warning IS NULL)::int AS corrected_without_warning,
+               count(*) FILTER (WHERE gross_ocr_kg IS NOT NULL)::int AS photo_used,
+               -- весовщик поменял вес после модели (сразу в форме или позже через исправление)
+               count(*) FILTER (WHERE gross_ocr_kg IS NOT NULL
+                                  AND (gross_ocr_kg <> gross_kg OR is_corrected))::int AS photo_changed
         FROM trips WHERE weighed_at > now() - make_interval(days => %s)
         """,
         (days,),
@@ -84,4 +89,5 @@ def weight_check_summary(
     return {"days": days, **row,
             "warned_share": round(row["warned"] / n, 3),
             "confirmed_share": round(row["confirmed"] / n, 3),
-            "corrected_share": round(row["corrected"] / n, 3)}
+            "corrected_share": round(row["corrected"] / n, 3),
+            "photo_changed_share": round(row["photo_changed"] / row["photo_used"], 3) if row["photo_used"] else None}
