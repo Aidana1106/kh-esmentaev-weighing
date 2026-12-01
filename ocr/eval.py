@@ -96,7 +96,7 @@ def make_cnn():
 def vlm(img: Image.Image):
     buf = io.BytesIO()
     im = img.copy()
-    im.thumbnail((1024, 1024))
+    im.thumbnail((640, 640))
     im.save(buf, "JPEG", quality=90)
     try:
         r = _vlm_call(buf)
@@ -111,7 +111,7 @@ def vlm(img: Image.Image):
 
 
 def _vlm_call(buf):
-    r = requests.post(f"{OLLAMA}/api/chat", timeout=900, json={
+    r = requests.post(f"{OLLAMA}/api/chat", timeout=180, json={
         "model": VLM, "stream": False, "format": "json", "options": {"temperature": 0, "seed": 12},
         "messages": [{"role": "user", "content": VLM_PROMPT, "images": [base64.b64encode(buf.getvalue()).decode()]}]})
     r.raise_for_status()
@@ -133,7 +133,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vlm", action="store_true")
     ap.add_argument("--synth", type=int, default=300)
-    ap.add_argument("--vlm-synth", type=int, default=40, help="сколько синтетических кадров давать VLM (медленно)")
+    ap.add_argument("--vlm-synth", type=int, default=15, help="сколько синтетических кадров давать VLM (медленно, ~30 с на кадр)")
     ap.add_argument("--hf", type=int, default=0, help="сколько кадров взять из MiXaiLL76/7SEG_OCR")
     a = ap.parse_args()
     data = datasets(a.synth, a.hf)
