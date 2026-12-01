@@ -1,0 +1,15 @@
+{"id": "synth_000", "label": "40450", "pred": "8840450", "ms": 58430.8, "info": {"raw": "{\"digits\": \"8840450\"}"}}
+{"id": "synth_001", "label": "5080", "pred": "5080", "ms": 55551.4, "info": {"raw": "{\"digits\": \"5080\"}"}}
+{"id": "synth_002", "label": "2980", "pred": "2980", "ms": 58854.5, "info": {"raw": "{\"digits\": \"2980\"}"}}
+{"id": "synth_003", "label": "73918", "pred": null, "ms": 61974.7, "info": {"error": "500 Server Error: Internal Server Error for url: http://localhost:11434/api/chat"}}
+{"id": "synth_004", "label": "3553", "pred": "83553", "ms": 58053.4, "info": {"raw": "{\"digits\": \"83553\"}"}}
+{"id": "synth_005", "label": "727", "pred": "727", "ms": 55320.6, "info": {"raw": "{\"digits\": \"727\"}"}}
+{"id": "synth_006", "label": "9882", "pred": "69882", "ms": 58314.1, "info": {"raw": "{\"digits\": \"69882\"}"}}
+{"id": "synth_007", "label": "59605", "pred": "59605", "ms": 57900.7, "info": {"raw": "{\"digits\": \"59605\"}"}}
+{"id": "synth_008", "label": "79570", "pred": "88888", "ms": 57225.3, "info": {"raw": "{\"digits\": \"88888\"}"}}
+{"id": "synth_009", "label": "1560", "pred": "88888", "ms": 57809.8, "info": {"raw": "{\"digits\": \"88888\"}"}}
+{"id": "synth_010", "label": "2259", "pred": "2259", "ms": 57006.6, "info": {"raw": "{\"digits\": \"2259\"}"}}
+{"id": "synth_011", "label": "79140", "pred": "88888888", "ms": 54707.7, "info": {"raw": "{\"digits\": \"88888888\"}"}}
+{"id": "synth_012", "label": "7458", "pred": "2458", "ms": 57868.3, "info": {"raw": "{\"digits\": \"2458\"}"}}
+{"id": "synth_013", "label": "5205", "pred": "5205", "ms": 58831.2, "info": {"raw": "{\"digits\": \"5205\"}"}}
+{"id": "synth_014", "label": "86850", "pred": "88888", "ms": 57878.3, "info": {"raw": "{\"digits\": \"88888\"}"}}

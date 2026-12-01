@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-01 19:38 UTC",
+ "vlm_model": "qwen2.5vl:3b",
+ "sizes": {
+  "real": 1,
+  "synth": 300,
+  "hf": 300
+ },
+ "results": {
+  "decode7": {
+   "real": {
+    "n": 1,
+    "exact": 1.0,
+    "answered": 1.0,
+    "exact_when_answered": 1.0,
+    "confident_errors": 0.0,
+    "wrong_n": 0,
+    "abstain_n": 0,
+    "ms_per_image": 2.3
+   },
+   "synth": {
+    "n": 300,
+    "exact": 0.39,
+    "answered": 0.563,
+    "exact_when_answered": 0.692,
+    "confident_errors": 0.173,
+    "wrong_n": 52,
+    "abstain_n": 131,
+    "ms_per_image": 1.4
+   },
+   "hf": {
+    "n": 300,
+    "exact": 0.033,
+    "answered": 0.13,
+    "exact_when_answered": 0.256,
+    "confident_errors": 0.097,
+    "wrong_n": 29,
+    "abstain_n": 261,
+    "ms_per_image": 0.9
+   }
+  },
+  "tesseract": {
+   "real": {
+    "n": 1,
+    "exact": 0.0,
+    "answered": 1.0,
+    "exact_when_answered": 0.0,
+    "confident_errors": 1.0,
+    "wrong_n": 1,
+    "abstain_n": 0,
+    "ms_per_image": 187.6
+   },
+   "synth": {
+    "n": 300,
+    "exact": 0.05,
+    "answered": 0.517,
+    "exact_when_answered": 0.097,
+    "confident_errors": 0.467,
+    "wrong_n": 140,
+    "abstain_n": 145,
+    "ms_per_image": 87.8
+   },
+   "hf": {
+    "n": 300,
+    "exact": 0.01,
+    "answered": 0.053,
+    "exact_when_answered": 0.188,
+    "confident_errors": 0.043,
+    "wrong_n": 13,
+    "abstain_n": 284,
+    "ms_per_image": 85.1
+   }
+  },
+  "cnn": {
+   "real": {
+    "n": 1,
+    "exact": 1.0,
+    "answered": 1.0,
+    "exact_when_answered": 1.0,
+    "confident_errors": 0.0,
+    "wrong_n": 0,
+    "abstain_n": 0,
+    "ms_per_image": 8.7
+   },
+   "synth": {
+    "n": 300,
+    "exact": 0.987,
+    "answered": 0.987,
+    "exact_when_answered": 1.0,
+    "confident_errors": 0.0,
+    "wrong_n": 0,
+    "abstain_n": 4,
+    "ms_per_image": 5.3
+   },
+   "hf": {
+    "n": 300,
+    "exact": 0.127,
+    "answered": 0.137,
+    "exact_when_answered": 0.927,
+    "confident_errors": 0.01,
+    "wrong_n": 3,
+    "abstain_n": 259,
+    "ms_per_image": 3.6
+   }
+  },
+  "vlm": {
+   "real": {
+    "n": 1,
+    "exact": 0.0,
+    "answered": 1.0,
+    "exact_when_answered": 0.0,
+    "confident_errors": 1.0,
+    "wrong_n": 1,
+    "abstain_n": 0,
+    "ms_per_image": 62304.0
+   },
+   "synth": {
+    "n": 15,
+    "exact": 0.4,
+    "answered": 0.933,
+    "exact_when_answered": 0.429,
+    "confident_errors": 0.533,
+    "wrong_n": 8,
+    "abstain_n": 1,
+    "ms_per_image": 57715.2
+   },
+   "hf": {
+    "n": 15,
+    "exact": 0.467,
+    "answered": 1.0,
+    "exact_when_answered": 0.467,
+    "confident_errors": 0.533,
+    "wrong_n": 8,
+    "abstain_n": 0,
+    "ms_per_image": 57471.3
+   }
+  }
+ },
+ "run": "https://github.com/Aidana1106/kh-esmentaev-weighing/actions/runs/46728289073"
+}

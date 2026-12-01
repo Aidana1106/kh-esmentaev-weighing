@@ -1,0 +1,300 @@
+{"id": "synth_000", "label": "40450", "pred": null, "ms": 1.4, "info": "цифра №1 не узнана"}
+{"id": "synth_001", "label": "5080", "pred": "5080", "ms": 1.5, "info": "ok"}
+{"id": "synth_002", "label": "2980", "pred": null, "ms": 1.5, "info": "цифра №2 не узнана"}
+{"id": "synth_003", "label": "73918", "pred": "73918", "ms": 1.6, "info": "ok"}
+{"id": "synth_004", "label": "3553", "pred": "3553", "ms": 1.2, "info": "ok"}
+{"id": "synth_005", "label": "727", "pred": null, "ms": 1.9, "info": "цифра №1 не узнана"}
+{"id": "synth_006", "label": "9882", "pred": null, "ms": 1.6, "info": "цифра №1 не узнана"}
+{"id": "synth_007", "label": "59605", "pred": "1", "ms": 0.8, "info": "ok"}
+{"id": "synth_008", "label": "79570", "pred": null, "ms": 1.7, "info": "цифра №1 не узнана"}
+{"id": "synth_009", "label": "1560", "pred": "1111111", "ms": 1.3, "info": "ok"}
+{"id": "synth_010", "label": "2259", "pred": null, "ms": 1.8, "info": "цифра №1 не узнана"}
+{"id": "synth_011", "label": "79140", "pred": "19140", "ms": 1.7, "info": "ok"}
+{"id": "synth_012", "label": "7458", "pred": "9958", "ms": 1.1, "info": "ok"}
+{"id": "synth_013", "label": "5205", "pred": "5205", "ms": 1.6, "info": "ok"}
+{"id": "synth_014", "label": "86850", "pred": "8660", "ms": 1.0, "info": "ok"}
+{"id": "synth_015", "label": "86637", "pred": "86637", "ms": 1.6, "info": "ok"}
+{"id": "synth_016", "label": "71976", "pred": null, "ms": 1.2, "info": "цифра №4 не узнана"}
+{"id": "synth_017", "label": "50820", "pred": "50820", "ms": 1.8, "info": "ok"}
+{"id": "synth_018", "label": "99907", "pred": null, "ms": 0.8, "info": "не найдены горящие сегменты"}
+{"id": "synth_019", "label": "13970", "pred": null, "ms": 1.2, "info": "цифра №4 не узнана"}
+{"id": "synth_020", "label": "65625", "pred": "89825", "ms": 1.4, "info": "ok"}
+{"id": "synth_021", "label": "19810", "pred": "19810", "ms": 1.6, "info": "ok"}
+{"id": "synth_022", "label": "12758", "pred": null, "ms": 1.1, "info": "не найдены горящие сегменты"}
+{"id": "synth_023", "label": "810", "pred": "11", "ms": 0.9, "info": "ok"}
+{"id": "synth_024", "label": "775", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_025", "label": "65785", "pred": null, "ms": 1.7, "info": "цифра №4 не узнана"}
+{"id": "synth_026", "label": "287", "pred": "287", "ms": 2.1, "info": "ok"}
+{"id": "synth_027", "label": "4790", "pred": null, "ms": 1.4, "info": "цифра №1 не узнана"}
+{"id": "synth_028", "label": "596", "pred": null, "ms": 1.3, "info": "цифра №1 не узнана"}
+{"id": "synth_029", "label": "85242", "pred": null, "ms": 1.3, "info": "цифра №1 не узнана"}
+{"id": "synth_030", "label": "289", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_031", "label": "74877", "pred": "74877", "ms": 2.2, "info": "ok"}
+{"id": "synth_032", "label": "1760", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_033", "label": "18730", "pred": null, "ms": 1.4, "info": "цифра №2 не узнана"}
+{"id": "synth_034", "label": "2548", "pred": null, "ms": 0.8, "info": "не найдены горящие сегменты"}
+{"id": "synth_035", "label": "35888", "pred": "35888", "ms": 1.1, "info": "ok"}
+{"id": "synth_036", "label": "68", "pred": "68", "ms": 0.9, "info": "ok"}
+{"id": "synth_037", "label": "54527", "pred": "59523", "ms": 1.2, "info": "ok"}
+{"id": "synth_038", "label": "98870", "pred": null, "ms": 1.0, "info": "не найдены горящие сегменты"}
+{"id": "synth_039", "label": "208", "pred": null, "ms": 1.2, "info": "цифра №2 не узнана"}
+{"id": "synth_040", "label": "67251", "pred": null, "ms": 1.3, "info": "цифра №2 не узнана"}
+{"id": "synth_041", "label": "440", "pred": "440", "ms": 1.1, "info": "ok"}
+{"id": "synth_042", "label": "24505", "pred": "2505", "ms": 1.5, "info": "ok"}
+{"id": "synth_043", "label": "85060", "pred": "85060", "ms": 1.3, "info": "ok"}
+{"id": "synth_044", "label": "65931", "pred": null, "ms": 1.5, "info": "цифра №1 не узнана"}
+{"id": "synth_045", "label": "70508", "pred": null, "ms": 1.2, "info": "цифра №1 не узнана"}
+{"id": "synth_046", "label": "6234", "pred": null, "ms": 1.1, "info": "не найдены горящие сегменты"}
+{"id": "synth_047", "label": "6983", "pred": null, "ms": 1.8, "info": "цифра №1 не узнана"}
+{"id": "synth_048", "label": "29120", "pred": "2920", "ms": 1.7, "info": "ok"}
+{"id": "synth_049", "label": "3688", "pred": null, "ms": 2.1, "info": "цифра №4 не узнана"}
+{"id": "synth_050", "label": "24190", "pred": "24190", "ms": 1.3, "info": "ok"}
+{"id": "synth_051", "label": "19940", "pred": "19940", "ms": 1.4, "info": "ok"}
+{"id": "synth_052", "label": "33080", "pred": null, "ms": 1.1, "info": "цифра №3 не узнана"}
+{"id": "synth_053", "label": "53113", "pred": "0", "ms": 1.9, "info": "ok"}
+{"id": "synth_054", "label": "6321", "pred": null, "ms": 1.2, "info": "цифра №2 не узнана"}
+{"id": "synth_055", "label": "173", "pred": "7", "ms": 1.3, "info": "ok"}
+{"id": "synth_056", "label": "6050", "pred": "6058", "ms": 1.5, "info": "ok"}
+{"id": "synth_057", "label": "58840", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_058", "label": "1260", "pred": "11111", "ms": 1.6, "info": "ok"}
+{"id": "synth_059", "label": "4930", "pred": null, "ms": 1.7, "info": "цифра №1 не узнана"}
+{"id": "synth_060", "label": "24468", "pred": null, "ms": 0.9, "info": "цифра №2 не узнана"}
+{"id": "synth_061", "label": "57368", "pred": null, "ms": 1.5, "info": "цифра №1 не узнана"}
+{"id": "synth_062", "label": "530", "pred": null, "ms": 1.2, "info": "не найдены горящие сегменты"}
+{"id": "synth_063", "label": "99640", "pred": "99640", "ms": 1.3, "info": "ok"}
+{"id": "synth_064", "label": "26690", "pred": "26690", "ms": 1.3, "info": "ok"}
+{"id": "synth_065", "label": "25227", "pred": "25223", "ms": 1.6, "info": "ok"}
+{"id": "synth_066", "label": "10130", "pred": null, "ms": 0.8, "info": "не найдены горящие сегменты"}
+{"id": "synth_067", "label": "50236", "pred": "50236", "ms": 1.6, "info": "ok"}
+{"id": "synth_068", "label": "6945", "pred": null, "ms": 1.9, "info": "цифра №1 не узнана"}
+{"id": "synth_069", "label": "7481", "pred": null, "ms": 1.4, "info": "цифра №2 не узнана"}
+{"id": "synth_070", "label": "7998", "pred": "7998", "ms": 1.2, "info": "ok"}
+{"id": "synth_071", "label": "96270", "pred": "17", "ms": 1.5, "info": "ok"}
+{"id": "synth_072", "label": "54350", "pred": "54350", "ms": 1.4, "info": "ok"}
+{"id": "synth_073", "label": "370", "pred": null, "ms": 1.4, "info": "цифра №1 не узнана"}
+{"id": "synth_074", "label": "83710", "pred": null, "ms": 1.3, "info": "цифра №3 не узнана"}
+{"id": "synth_075", "label": "2670", "pred": null, "ms": 1.4, "info": "цифра №3 не узнана"}
+{"id": "synth_076", "label": "57371", "pred": "57371", "ms": 1.2, "info": "ok"}
+{"id": "synth_077", "label": "38355", "pred": null, "ms": 2.2, "info": "цифра №3 не узнана"}
+{"id": "synth_078", "label": "9055", "pred": "9055", "ms": 1.3, "info": "ok"}
+{"id": "synth_079", "label": "7310", "pred": "7310", "ms": 1.2, "info": "ok"}
+{"id": "synth_080", "label": "9524", "pred": "9524", "ms": 1.5, "info": "ok"}
+{"id": "synth_081", "label": "63900", "pred": "63900", "ms": 1.0, "info": "ok"}
+{"id": "synth_082", "label": "75", "pred": null, "ms": 1.5, "info": "цифра №1 не узнана"}
+{"id": "synth_083", "label": "16670", "pred": "16670", "ms": 1.3, "info": "ok"}
+{"id": "synth_084", "label": "60960", "pred": null, "ms": 1.4, "info": "цифра №9 не узнана"}
+{"id": "synth_085", "label": "97040", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_086", "label": "67920", "pred": null, "ms": 0.9, "info": "цифра №2 не узнана"}
+{"id": "synth_087", "label": "49320", "pred": "49320", "ms": 1.3, "info": "ok"}
+{"id": "synth_088", "label": "94691", "pred": "888888", "ms": 1.5, "info": "ok"}
+{"id": "synth_089", "label": "6600", "pred": "660", "ms": 0.9, "info": "ok"}
+{"id": "synth_090", "label": "6415", "pred": null, "ms": 0.7, "info": "не найдены горящие сегменты"}
+{"id": "synth_091", "label": "8659", "pred": "8659", "ms": 0.9, "info": "ok"}
+{"id": "synth_092", "label": "4830", "pred": null, "ms": 1.2, "info": "цифра №1 не узнана"}
+{"id": "synth_093", "label": "9466", "pred": null, "ms": 1.4, "info": "не найдены горящие сегменты"}
+{"id": "synth_094", "label": "2380", "pred": "2380", "ms": 1.9, "info": "ok"}
+{"id": "synth_095", "label": "5499", "pred": "5499", "ms": 1.6, "info": "ok"}
+{"id": "synth_096", "label": "29080", "pred": null, "ms": 1.8, "info": "цифра №4 не узнана"}
+{"id": "synth_097", "label": "8973", "pred": "8888888", "ms": 1.7, "info": "ok"}
+{"id": "synth_098", "label": "75113", "pred": null, "ms": 1.1, "info": "цифра №3 не узнана"}
+{"id": "synth_099", "label": "380", "pred": "380", "ms": 1.1, "info": "ok"}
+{"id": "synth_100", "label": "82187", "pred": "111", "ms": 1.6, "info": "ok"}
+{"id": "synth_101", "label": "59357", "pred": "59357", "ms": 2.0, "info": "ok"}
+{"id": "synth_102", "label": "58070", "pred": null, "ms": 1.3, "info": "цифра №4 не узнана"}
+{"id": "synth_103", "label": "969", "pred": "969", "ms": 1.6, "info": "ok"}
+{"id": "synth_104", "label": "84110", "pred": "111", "ms": 2.2, "info": "ok"}
+{"id": "synth_105", "label": "6884", "pred": null, "ms": 0.9, "info": "цифра №2 не узнана"}
+{"id": "synth_106", "label": "614", "pred": "614", "ms": 1.3, "info": "ok"}
+{"id": "synth_107", "label": "57034", "pred": null, "ms": 1.5, "info": "цифра №2 не узнана"}
+{"id": "synth_108", "label": "990", "pred": "990", "ms": 1.6, "info": "ok"}
+{"id": "synth_109", "label": "1510", "pred": "1510", "ms": 0.9, "info": "ok"}
+{"id": "synth_110", "label": "309", "pred": "309", "ms": 1.4, "info": "ok"}
+{"id": "synth_111", "label": "5418", "pred": "5418", "ms": 1.2, "info": "ok"}
+{"id": "synth_112", "label": "28580", "pred": null, "ms": 1.0, "info": "цифра №1 не узнана"}
+{"id": "synth_113", "label": "52054", "pred": "111", "ms": 1.0, "info": "ok"}
+{"id": "synth_114", "label": "32140", "pred": "32140", "ms": 1.9, "info": "ok"}
+{"id": "synth_115", "label": "8140", "pred": null, "ms": 1.2, "info": "цифра №3 не узнана"}
+{"id": "synth_116", "label": "5457", "pred": null, "ms": 1.7, "info": "цифра №1 не узнана"}
+{"id": "synth_117", "label": "1072", "pred": null, "ms": 1.6, "info": "цифра №6 не узнана"}
+{"id": "synth_118", "label": "3041", "pred": null, "ms": 1.7, "info": "цифра №1 не узнана"}
+{"id": "synth_119", "label": "72191", "pred": "72191", "ms": 1.2, "info": "ok"}
+{"id": "synth_120", "label": "11", "pred": "11", "ms": 1.6, "info": "ok"}
+{"id": "synth_121", "label": "9477", "pred": null, "ms": 1.4, "info": "цифра №3 не узнана"}
+{"id": "synth_122", "label": "55764", "pred": "55764", "ms": 1.7, "info": "ok"}
+{"id": "synth_123", "label": "8020", "pred": null, "ms": 4.2, "info": "цифра №1 не узнана"}
+{"id": "synth_124", "label": "1510", "pred": null, "ms": 0.7, "info": "не найдены горящие сегменты"}
+{"id": "synth_125", "label": "890", "pred": "890", "ms": 1.5, "info": "ok"}
+{"id": "synth_126", "label": "76070", "pred": "111", "ms": 1.0, "info": "ok"}
+{"id": "synth_127", "label": "44370", "pred": null, "ms": 1.2, "info": "не найдены горящие сегменты"}
+{"id": "synth_128", "label": "73736", "pred": null, "ms": 1.1, "info": "ok"}
+{"id": "synth_129", "label": "66388", "pred": "66388", "ms": 1.0, "info": "ok"}
+{"id": "synth_130", "label": "81320", "pred": null, "ms": 2.0, "info": "цифра №3 не узнана"}
+{"id": "synth_131", "label": "2868", "pred": "11", "ms": 1.0, "info": "ok"}
+{"id": "synth_132", "label": "680", "pred": "680", "ms": 1.1, "info": "ok"}
+{"id": "synth_133", "label": "7640", "pred": "7640", "ms": 2.0, "info": "ok"}
+{"id": "synth_134", "label": "48003", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_135", "label": "5752", "pred": "152", "ms": 1.5, "info": "ok"}
+{"id": "synth_136", "label": "2641", "pred": null, "ms": 1.2, "info": "цифра №1 не узнана"}
+{"id": "synth_137", "label": "7327", "pred": "7327", "ms": 1.2, "info": "ok"}
+{"id": "synth_138", "label": "49", "pred": null, "ms": 1.0, "info": "не найдены горящие сегменты"}
+{"id": "synth_139", "label": "30", "pred": "30", "ms": 1.6, "info": "ok"}
+{"id": "synth_140", "label": "42814", "pred": null, "ms": 1.8, "info": "цифра №2 не узнана"}
+{"id": "synth_141", "label": "9480", "pred": "111", "ms": 2.3, "info": "ok"}
+{"id": "synth_142", "label": "3643", "pred": null, "ms": 1.3, "info": "цифра №3 не узнана"}
+{"id": "synth_143", "label": "42140", "pred": "42140", "ms": 1.6, "info": "ok"}
+{"id": "synth_144", "label": "52678", "pred": null, "ms": 1.4, "info": "цифра №2 не узнана"}
+{"id": "synth_145", "label": "81610", "pred": null, "ms": 1.0, "info": "цифра №1 не узнана"}
+{"id": "synth_146", "label": "9472", "pred": "9472", "ms": 1.3, "info": "ok"}
+{"id": "synth_147", "label": "3860", "pred": "3868", "ms": 1.1, "info": "ok"}
+{"id": "synth_148", "label": "26151", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_149", "label": "24001", "pred": "24001", "ms": 1.3, "info": "ok"}
+{"id": "synth_150", "label": "38083", "pred": null, "ms": 0.9, "info": "цифра №1 не узнана"}
+{"id": "synth_151", "label": "92240", "pred": null, "ms": 1.6, "info": "цифра №4 не узнана"}
+{"id": "synth_152", "label": "1162", "pred": null, "ms": 1.2, "info": "цифра №3 не узнана"}
+{"id": "synth_153", "label": "9479", "pred": null, "ms": 1.6, "info": "цифра №3 не узнана"}
+{"id": "synth_154", "label": "6850", "pred": "6850", "ms": 1.2, "info": "ok"}
+{"id": "synth_155", "label": "4020", "pred": null, "ms": 2.1, "info": "цифра №1 не узнана"}
+{"id": "synth_156", "label": "80641", "pred": "80641", "ms": 1.7, "info": "ok"}
+{"id": "synth_157", "label": "6170", "pred": "6170", "ms": 1.0, "info": "ok"}
+{"id": "synth_158", "label": "54670", "pred": "54670", "ms": 1.6, "info": "ok"}
+{"id": "synth_159", "label": "3", "pred": "3", "ms": 1.2, "info": "ok"}
+{"id": "synth_160", "label": "309", "pred": "809", "ms": 1.4, "info": "ok"}
+{"id": "synth_161", "label": "30723", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_162", "label": "5430", "pred": "5430", "ms": 1.3, "info": "ok"}
+{"id": "synth_163", "label": "37280", "pred": null, "ms": 0.9, "info": "цифра №2 не узнана"}
+{"id": "synth_164", "label": "87886", "pred": "83886", "ms": 1.2, "info": "ok"}
+{"id": "synth_165", "label": "63020", "pred": "63020", "ms": 1.9, "info": "ok"}
+{"id": "synth_166", "label": "2", "pred": "2", "ms": 1.4, "info": "ok"}
+{"id": "synth_167", "label": "2114", "pred": null, "ms": 1.2, "info": "не найдены горящие сегменты"}
+{"id": "synth_168", "label": "8390", "pred": "8390", "ms": 1.7, "info": "ok"}
+{"id": "synth_169", "label": "1580", "pred": "111", "ms": 0.9, "info": "ok"}
+{"id": "synth_170", "label": "9527", "pred": null, "ms": 1.2, "info": "цифра №4 не узнана"}
+{"id": "synth_171", "label": "2217", "pred": "2217", "ms": 1.4, "info": "ok"}
+{"id": "synth_172", "label": "68657", "pred": null, "ms": 1.3, "info": "цифра №1 не узнана"}
+{"id": "synth_173", "label": "16880", "pred": "16880", "ms": 2.3, "info": "ok"}
+{"id": "synth_174", "label": "6300", "pred": "6300", "ms": 1.3, "info": "ok"}
+{"id": "synth_175", "label": "8090", "pred": null, "ms": 1.4, "info": "цифра №3 не узнана"}
+{"id": "synth_176", "label": "92842", "pred": null, "ms": 1.7, "info": "цифра №5 не узнана"}
+{"id": "synth_177", "label": "7208", "pred": "7208", "ms": 1.6, "info": "ok"}
+{"id": "synth_178", "label": "22553", "pred": null, "ms": 0.8, "info": "не найдены горящие сегменты"}
+{"id": "synth_179", "label": "577", "pred": "577", "ms": 1.6, "info": "ok"}
+{"id": "synth_180", "label": "5890", "pred": "5890", "ms": 1.3, "info": "ok"}
+{"id": "synth_181", "label": "80700", "pred": null, "ms": 1.0, "info": "цифра №3 не узнана"}
+{"id": "synth_182", "label": "5335", "pred": "111", "ms": 1.2, "info": "ok"}
+{"id": "synth_183", "label": "6610", "pred": "6610", "ms": 0.8, "info": "ok"}
+{"id": "synth_184", "label": "71928", "pred": null, "ms": 2.2, "info": "цифра №1 не узнана"}
+{"id": "synth_185", "label": "6664", "pred": null, "ms": 1.7, "info": "цифра №3 не узнана"}
+{"id": "synth_186", "label": "28198", "pred": null, "ms": 1.4, "info": "цифра №1 не узнана"}
+{"id": "synth_187", "label": "4460", "pred": "941", "ms": 1.0, "info": "ok"}
+{"id": "synth_188", "label": "626", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_189", "label": "332", "pred": "111", "ms": 1.2, "info": "ok"}
+{"id": "synth_190", "label": "4210", "pred": "111111192178", "ms": 2.0, "info": "ok"}
+{"id": "synth_191", "label": "59487", "pred": "59487", "ms": 1.8, "info": "ok"}
+{"id": "synth_192", "label": "17370", "pred": null, "ms": 0.9, "info": "цифра №4 не узнана"}
+{"id": "synth_193", "label": "920", "pred": null, "ms": 1.2, "info": "цифра №1 не узнана"}
+{"id": "synth_194", "label": "36579", "pred": "36579", "ms": 1.4, "info": "ok"}
+{"id": "synth_195", "label": "80705", "pred": null, "ms": 1.7, "info": "цифра №1 не узнана"}
+{"id": "synth_196", "label": "2", "pred": null, "ms": 0.8, "info": "не найдены горящие сегменты"}
+{"id": "synth_197", "label": "33177", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_198", "label": "9100", "pred": "9100", "ms": 1.2, "info": "ok"}
+{"id": "synth_199", "label": "2821", "pred": "2821", "ms": 1.1, "info": "ok"}
+{"id": "synth_200", "label": "7460", "pred": null, "ms": 1.3, "info": "цифра №1 не узнана"}
+{"id": "synth_201", "label": "87460", "pred": null, "ms": 1.1, "info": "цифра №2 не узнана"}
+{"id": "synth_202", "label": "2750", "pred": null, "ms": 1.0, "info": "цифра №1 не узнана"}
+{"id": "synth_203", "label": "78", "pred": null, "ms": 0.7, "info": "цифра №1 не узнана"}
+{"id": "synth_204", "label": "61115", "pred": null, "ms": 0.9, "info": "цифра №3 не узнана"}
+{"id": "synth_205", "label": "3382", "pred": null, "ms": 1.5, "info": "цифра №1 не узнана"}
+{"id": "synth_206", "label": "20406", "pred": null, "ms": 1.6, "info": "цифра №1 не узнана"}
+{"id": "synth_207", "label": "48570", "pred": null, "ms": 1.0, "info": "цифра №1 не узнана"}
+{"id": "synth_208", "label": "6430", "pred": null, "ms": 1.7, "info": "не найдены горящие сегменты"}
+{"id": "synth_209", "label": "17240", "pred": null, "ms": 1.9, "info": "цифра №2 не узнана"}
+{"id": "synth_210", "label": "6440", "pred": null, "ms": 0.9, "info": "цифра №1 не узнана"}
+{"id": "synth_211", "label": "9202", "pred": "9202", "ms": 1.7, "info": "ok"}
+{"id": "synth_212", "label": "283", "pred": "111111", "ms": 1.6, "info": "ok"}
+{"id": "synth_213", "label": "2034", "pred": "0", "ms": 1.3, "info": "ok"}
+{"id": "synth_214", "label": "8740", "pred": "8740", "ms": 1.4, "info": "ok"}
+{"id": "synth_215", "label": "78490", "pred": "78490", "ms": 1.4, "info": "ok"}
+{"id": "synth_216", "label": "88940", "pred": "88940", "ms": 1.1, "info": "ok"}
+{"id": "synth_217", "label": "90", "pred": "111111111", "ms": 2.6, "info": "ok"}
+{"id": "synth_218", "label": "44", "pred": "44", "ms": 1.0, "info": "ok"}
+{"id": "synth_219", "label": "890", "pred": "890", "ms": 1.4, "info": "ok"}
+{"id": "synth_220", "label": "3988", "pred": "3988", "ms": 1.4, "info": "ok"}
+{"id": "synth_221", "label": "60190", "pred": null, "ms": 1.7, "info": "цифра №3 не узнана"}
+{"id": "synth_222", "label": "8963", "pred": "863", "ms": 1.2, "info": "ok"}
+{"id": "synth_223", "label": "59", "pred": "59", "ms": 1.6, "info": "ok"}
+{"id": "synth_224", "label": "93060", "pred": null, "ms": 1.4, "info": "не найдены горящие сегменты"}
+{"id": "synth_225", "label": "88831", "pred": "88831", "ms": 1.2, "info": "ok"}
+{"id": "synth_226", "label": "12450", "pred": "11", "ms": 1.0, "info": "ok"}
+{"id": "synth_227", "label": "2100", "pred": null, "ms": 1.3, "info": "цифра №2 не узнана"}
+{"id": "synth_228", "label": "7197", "pred": null, "ms": 1.7, "info": "цифра №1 не узнана"}
+{"id": "synth_229", "label": "7345", "pred": null, "ms": 1.0, "info": "цифра №1 не узнана"}
+{"id": "synth_230", "label": "8190", "pred": null, "ms": 1.8, "info": "цифра №2 не узнана"}
+{"id": "synth_231", "label": "5668", "pred": "5668", "ms": 1.4, "info": "ok"}
+{"id": "synth_232", "label": "54370", "pred": null, "ms": 1.2, "info": "цифра №4 не узнана"}
+{"id": "synth_233", "label": "69112", "pred": "69112", "ms": 1.2, "info": "ok"}
+{"id": "synth_234", "label": "7987", "pred": "3983", "ms": 1.2, "info": "ok"}
+{"id": "synth_235", "label": "47880", "pred": "47880", "ms": 1.8, "info": "ok"}
+{"id": "synth_236", "label": "9970", "pred": null, "ms": 1.5, "info": "цифра №3 не узнана"}
+{"id": "synth_237", "label": "2087", "pred": "2087", "ms": 1.2, "info": "ok"}
+{"id": "synth_238", "label": "97050", "pred": null, "ms": 1.6, "info": "цифра №2 не узнана"}
+{"id": "synth_239", "label": "87627", "pred": "83623", "ms": 1.7, "info": "ok"}
+{"id": "synth_240", "label": "5540", "pred": null, "ms": 1.0, "info": "не найдены горящие сегменты"}
+{"id": "synth_241", "label": "6410", "pred": "6410", "ms": 1.8, "info": "ok"}
+{"id": "synth_242", "label": "260", "pred": null, "ms": 1.3, "info": "цифра №2 не узнана"}
+{"id": "synth_243", "label": "3697", "pred": null, "ms": 1.1, "info": "цифра №3 не узнана"}
+{"id": "synth_244", "label": "7103", "pred": "1103", "ms": 1.5, "info": "ok"}
+{"id": "synth_245", "label": "29921", "pred": "29921", "ms": 1.9, "info": "ok"}
+{"id": "synth_246", "label": "9189", "pred": "9189", "ms": 1.0, "info": "ok"}
+{"id": "synth_247", "label": "86176", "pred": "86176", "ms": 1.3, "info": "ok"}
+{"id": "synth_248", "label": "810", "pred": "810", "ms": 1.2, "info": "ok"}
+{"id": "synth_249", "label": "22620", "pred": "22620", "ms": 1.5, "info": "ok"}
+{"id": "synth_250", "label": "7770", "pred": null, "ms": 1.6, "info": "цифра №6 не узнана"}
+{"id": "synth_251", "label": "71080", "pred": "98080", "ms": 1.0, "info": "ok"}
+{"id": "synth_252", "label": "3751", "pred": null, "ms": 1.0, "info": "цифра №1 не узнана"}
+{"id": "synth_253", "label": "136", "pred": null, "ms": 1.4, "info": "цифра №4 не узнана"}
+{"id": "synth_254", "label": "840", "pred": "840", "ms": 1.5, "info": "ok"}
+{"id": "synth_255", "label": "5646", "pred": "5646", "ms": 1.4, "info": "ok"}
+{"id": "synth_256", "label": "8763", "pred": "8163", "ms": 1.1, "info": "ok"}
+{"id": "synth_257", "label": "111", "pred": "111", "ms": 1.1, "info": "ok"}
+{"id": "synth_258", "label": "9392", "pred": "9392", "ms": 2.2, "info": "ok"}
+{"id": "synth_259", "label": "5950", "pred": "5950", "ms": 1.4, "info": "ok"}
+{"id": "synth_260", "label": "9961", "pred": "961", "ms": 2.0, "info": "ok"}
+{"id": "synth_261", "label": "92812", "pred": "11928132", "ms": 1.4, "info": "ok"}
+{"id": "synth_262", "label": "5860", "pred": "1", "ms": 1.1, "info": "ok"}
+{"id": "synth_263", "label": "1264", "pred": "88888", "ms": 1.7, "info": "ok"}
+{"id": "synth_264", "label": "820", "pred": "820", "ms": 1.7, "info": "ok"}
+{"id": "synth_265", "label": "9730", "pred": "11", "ms": 1.0, "info": "ok"}
+{"id": "synth_266", "label": "4457", "pred": "9953", "ms": 1.0, "info": "ok"}
+{"id": "synth_267", "label": "23005", "pred": "23005", "ms": 1.7, "info": "ok"}
+{"id": "synth_268", "label": "66", "pred": "66", "ms": 1.1, "info": "ok"}
+{"id": "synth_269", "label": "9", "pred": "9", "ms": 1.3, "info": "ok"}
+{"id": "synth_270", "label": "63680", "pred": null, "ms": 1.2, "info": "цифра №3 не узнана"}
+{"id": "synth_271", "label": "26130", "pred": "26130", "ms": 1.7, "info": "ok"}
+{"id": "synth_272", "label": "13929", "pred": null, "ms": 1.8, "info": "цифра №5 не узнана"}
+{"id": "synth_273", "label": "46749", "pred": "46749", "ms": 1.0, "info": "ok"}
+{"id": "synth_274", "label": "615", "pred": null, "ms": 2.1, "info": "цифра №1 не узнана"}
+{"id": "synth_275", "label": "200", "pred": "200", "ms": 1.1, "info": "ok"}
+{"id": "synth_276", "label": "50490", "pred": "50490", "ms": 1.6, "info": "ok"}
+{"id": "synth_277", "label": "8425", "pred": null, "ms": 1.1, "info": "цифра №1 не узнана"}
+{"id": "synth_278", "label": "932", "pred": "932", "ms": 1.8, "info": "ok"}
+{"id": "synth_279", "label": "6127", "pred": null, "ms": 2.0, "info": "цифра №2 не узнана"}
+{"id": "synth_280", "label": "3213", "pred": "3213", "ms": 1.1, "info": "ok"}
+{"id": "synth_281", "label": "75610", "pred": null, "ms": 1.4, "info": "цифра №1 не узнана"}
+{"id": "synth_282", "label": "2919", "pred": null, "ms": 1.3, "info": "цифра №3 не узнана"}
+{"id": "synth_283", "label": "5600", "pred": "5600", "ms": 1.8, "info": "ok"}
+{"id": "synth_284", "label": "9020", "pred": "1", "ms": 1.1, "info": "ok"}
+{"id": "synth_285", "label": "128", "pred": "128", "ms": 0.9, "info": "ok"}
+{"id": "synth_286", "label": "2021", "pred": null, "ms": 1.6, "info": "цифра №1 не узнана"}
+{"id": "synth_287", "label": "5280", "pred": "5280", "ms": 1.1, "info": "ok"}
+{"id": "synth_288", "label": "860", "pred": "860", "ms": 1.6, "info": "ok"}
+{"id": "synth_289", "label": "9174", "pred": "9174", "ms": 1.2, "info": "ok"}
+{"id": "synth_290", "label": "359", "pred": "359", "ms": 1.7, "info": "ok"}
+{"id": "synth_291", "label": "35948", "pred": "35948", "ms": 1.6, "info": "ok"}
+{"id": "synth_292", "label": "22100", "pred": "22100", "ms": 1.6, "info": "ok"}
+{"id": "synth_293", "label": "7851", "pred": "111111", "ms": 1.5, "info": "ok"}
+{"id": "synth_294", "label": "36320", "pred": "36320", "ms": 1.7, "info": "ok"}
+{"id": "synth_295", "label": "4460", "pred": "4460", "ms": 1.2, "info": "ok"}
+{"id": "synth_296", "label": "7718", "pred": null, "ms": 1.0, "info": "цифра №2 не узнана"}
+{"id": "synth_297", "label": "25500", "pred": null, "ms": 1.0, "info": "цифра №1 не узнана"}
+{"id": "synth_298", "label": "2585", "pred": "2585", "ms": 1.0, "info": "ok"}
+{"id": "synth_299", "label": "50340", "pred": "50340", "ms": 1.8, "info": "ok"}
