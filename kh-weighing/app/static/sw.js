@@ -1,6 +1,6 @@
 // Service Worker: оболочка приложения открывается без интернета.
 // Запросы к /api не кэшируются — данные идут через офлайн-очередь (outbox.js).
-const VERSION = "kh-weighing-v3";
+const VERSION = "kh-weighing-v4";
 const SHELL = [
   "/", "/index.html", "/styles.css", "/app.js", "/i18n.js", "/outbox.js", "/weightcheck.js", "/scale-ocr.js", "/ocr-model.json",
   "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png",

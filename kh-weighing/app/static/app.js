@@ -275,6 +275,7 @@ async function readPhoto(file) {
 
 function showOcr(text, ok, canvas, box) {
   const panel = $("ocrResult");
+  $("ocrUse").hidden = true;
   panel.hidden = false;
   panel.classList.toggle("fail", !ok);
   $("ocrText").textContent = text;
@@ -290,6 +291,14 @@ function showOcr(text, ok, canvas, box) {
     const w = (x1 - x0) * s, h = (y1 - y0) * s;
     ctx.drawImage(canvas, x0, y0, x1 - x0, y1 - y0, (pv.width - w) / 2, (pv.height - h) / 2, w, h);
   }
+}
+
+// Подставить вес в поле (сразу при высокой уверенности или по кнопке «Подставить»)
+function applyOcr(r) {
+  $("grossInput").value = String(r.weight);
+  clearFieldError("gross_kg");
+  recalcNetto();
+  state.ocr = { weight: r.weight, conf: r.conf };
 }
 
 function hideOcr() {
@@ -308,16 +317,25 @@ async function onPhoto() {
   try {
     const [model, photo] = await Promise.all([ocrModel(), readPhoto(file)]);
     const r = ScaleOCR.recognize(model, photo.img);
-    const threshold = model.conf_threshold ?? 0.9;
+    // два порога (ADR-004): ≥ conf_threshold – вес подставляется сам; ≥ suggest_threshold – показываем догадку,
+    // подставляется только по нажатию «Подставить»; ниже – просим ввести вручную
+    const auto = model.conf_threshold ?? 0.999, suggest = model.suggest_threshold ?? auto;
     if (!r.found) {
       showOcr(t("ocr_nodisplay"), false, photo.canvas, null);
-    } else if (!r.weight || r.weight > 100000 || r.conf < threshold) {
+    } else if (!r.weight || r.weight > 100000 || r.conf < suggest) {
       showOcr(t("ocr_fail"), false, photo.canvas, r.box);
+    } else if (r.conf < auto) {
+      showOcr(t("ocr_suggest", fmtKg(r.weight), Math.floor(r.conf * 100)), true, photo.canvas, r.box);
+      const use = $("ocrUse");
+      use.textContent = t("ocr_use", fmtKg(r.weight));
+      use.hidden = false;
+      use.onclick = () => {
+        applyOcr(r);
+        use.hidden = true;
+        $("ocrText").textContent = t("ocr_ok", fmtKg(r.weight), Math.floor(r.conf * 100));
+      };
     } else {
-      $("grossInput").value = String(r.weight);
-      clearFieldError("gross_kg");
-      recalcNetto();
-      state.ocr = { weight: r.weight, conf: r.conf };
+      applyOcr(r);
       showOcr(t("ocr_ok", fmtKg(r.weight), Math.floor(r.conf * 100)), true, photo.canvas, r.box);
     }
   } catch {
