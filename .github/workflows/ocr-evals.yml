@@ -1,0 +1,52 @@
+name: Evals «Вес с фото табло»
+
+# Замер ИИ-функции «Вес с фото табло» (ADR-004): декодер без ИИ, Tesseract, наша нейросеть,
+# открытая модель зрения через Ollama. Всё бесплатно и на раннере, фото никуда не уходят.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "ocr/**"
+      - "kh-weighing/app/static/ocr-model.json"
+      - ".github/workflows/ocr-evals.yml"
+
+permissions:
+  contents: read
+
+env:
+  OLLAMA_VLM: qwen2.5vl:3b
+
+jobs:
+  ocr-evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install pillow==12.3.0 numpy==2.5.3 requests==2.32.5
+
+      - name: Локальная модель зрения (Ollama)
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s localhost:11434/api/version && break; sleep 1; done
+          ollama pull "$OLLAMA_VLM"
+
+      - name: Прогон
+        working-directory: ocr
+        run: |
+          python eval.py --vlm
+          echo "===== results.json ====="; cat results.json; echo
+          for f in raw/*.jsonl; do echo "===== $f ====="; cat "$f"; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-evals
+          path: |
+            ocr/results.json
+            ocr/raw/

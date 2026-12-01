@@ -283,3 +283,25 @@ def test_weight_check_summary_for_pm(app_client):
     assert (s["trips"], s["warned"], s["confirmed"], s["corrected"]) == (3, 1, 1, 1)
     assert s["corrected_without_warning"] == 1 and s["warned_share"] == 0.333
     assert admin.get("/api/summary/weight-check?days=0").status_code == 422
+
+
+# --- Вес с фото табло (ИИ, ADR-004, #63) ---------------------------------------
+
+def test_photo_recognition_is_stored(operator):
+    r, _ = put_trip(operator, gross_kg=19215, gross_ocr_kg=19215, ocr_conf=0.97)
+    assert (r.json()["gross_ocr_kg"], round(r.json()["ocr_conf"], 2)) == (19215, 0.97)
+    manual, _ = put_trip(operator, gross_kg=20000, ocr_conf=0.5)
+    assert manual.json()["gross_ocr_kg"] is None and manual.json()["ocr_conf"] is None
+    assert put_trip(operator, gross_ocr_kg=-1)[0].status_code == 422
+    assert put_trip(operator, gross_ocr_kg=1000, ocr_conf=1.5)[0].status_code == 422
+
+
+def test_photo_monitoring_counts_changed_values(app_client):
+    op = login(app_client, "operator")
+    put_trip(op, gross_kg=19215, gross_ocr_kg=19215, ocr_conf=0.99)     # модель права
+    put_trip(op, gross_kg=19215, gross_ocr_kg=19815, ocr_conf=0.93)     # весовщик поправил в форме
+    _, tid = put_trip(op, gross_kg=20000, gross_ocr_kg=20000, ocr_conf=0.95)
+    op.patch(f"/api/trips/{tid}", json={"gross_kg": 21000})              # поправили позже
+    put_trip(op, gross_kg=18000)                                         # вручную
+    s = login(app_client, "admin").get("/api/summary/weight-check").json()
+    assert (s["photo_used"], s["photo_changed"], s["photo_changed_share"]) == (3, 2, 0.667)

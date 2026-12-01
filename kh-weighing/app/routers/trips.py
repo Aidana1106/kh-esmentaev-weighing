@@ -19,7 +19,7 @@ TRIP_SELECT = """
            t.gross_kg, t.tare_kg, t.net_kg, t.weighed_at,
            to_char(t.weighed_at AT TIME ZONE %(tz)s, 'HH24:MI') AS weighed_local,
            t.is_corrected, t.updated_at, u.name AS created_by_name,
-           t.weight_warning, t.weight_confirmed
+           t.weight_warning, t.weight_confirmed, t.gross_ocr_kg, t.ocr_conf
     FROM trips t
     JOIN vehicles v ON v.id = t.vehicle_id
     JOIN fields f ON f.id = t.field_id
@@ -35,6 +35,8 @@ class TripIn(BaseModel):
     weighed_at: datetime | None = None                            # не передали — текущее время
     weight_warning: str | None = Field(default=None, max_length=300)  # проверка веса на телефоне (ADR-003)
     weight_confirmed: bool = False                                    # «Вес верный, сохранить»
+    gross_ocr_kg: int | None = Field(default=None, ge=0, le=100_000)   # что прочитал ИИ с фото табло (ADR-004)
+    ocr_conf: float | None = Field(default=None, ge=0, le=1)
 
     @field_validator("weighed_at")
     @classmethod
@@ -116,13 +118,14 @@ def create_trip(
         inserted = conn.execute(
             """
             INSERT INTO trips (id, vehicle_id, field_id, gross_kg, tare_kg, weighed_at, created_by,
-                               weight_warning, weight_confirmed)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                               weight_warning, weight_confirmed, gross_ocr_kg, ocr_conf)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             ON CONFLICT (id) DO NOTHING
             RETURNING id
             """,
             (trip_id, body.vehicle_id, body.field_id, body.gross_kg, tare, weighed_at, user.id,
-             body.weight_warning, body.weight_confirmed and body.weight_warning is not None),
+             body.weight_warning, body.weight_confirmed and body.weight_warning is not None,
+             body.gross_ocr_kg, body.ocr_conf if body.gross_ocr_kg is not None else None),
         ).fetchone()
     response.status_code = 201 if inserted else 200
     return _fetch_trip(conn, trip_id, tz)

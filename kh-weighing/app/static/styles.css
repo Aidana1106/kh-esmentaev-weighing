@@ -166,3 +166,16 @@ footer .link-btn{margin-left:auto}
   .tare-item{grid-template-columns:1fr 110px}
   .tare-item button{grid-column:1 / -1; justify-self:end}
 }
+
+/* ИИ-функция «Вес с фото табло» (#63) */
+.photo-btn{margin-top:6px; width:100%; padding:8px 10px; font:600 14px var(--font); color:var(--ink);
+  background:var(--paper); border:1px dashed var(--wheat-dark); border-radius:3px; cursor:pointer}
+.photo-btn:disabled{opacity:.6; cursor:progress}
+.ocr-result{display:flex; gap:12px; align-items:center; margin:4px 0 12px; padding:10px; border:1px solid var(--line);
+  border-radius:3px; background:var(--warn-bg)}
+.ocr-result.fail{background:transparent}
+.ocr-result.fail .hint{display:none}
+#ocrText{font-size:14px}
+.ocr-result canvas{width:120px; height:auto; border-radius:2px; background:#000; flex:none}
+.ocr-result p{margin:0}
+#ocrText{font-weight:600}

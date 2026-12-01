@@ -19,6 +19,8 @@ const state = {
   tareManual: false,
   editing: null,
   tab: "entry",
+  ocr: null,          // последнее распознавание с фото табло, подставленное в форму (#63)
+  ocrModel: null,     // Promise модели, грузится при первом фото
   config: { weight_check: true, weight_check_threshold_pct: 15 },
 };
 
@@ -246,6 +248,86 @@ function validateTrip() {
   return { errors, body: { vehicle_id, field_id, gross_kg: gross, tare_kg: tare } };
 }
 
+// ---------- Вес с фото табло: ИИ на телефоне (#63, ADR-004) ----------
+function ocrModel() {
+  if (!state.ocrModel) {
+    state.ocrModel = fetch("/ocr-model.json").then((r) => {
+      if (!r.ok) throw new Error("model");
+      return r.json();
+    }).then(ScaleOCR.loadModel);
+    state.ocrModel.catch(() => { state.ocrModel = null; });
+  }
+  return state.ocrModel;
+}
+
+// Фото → {w, h, data}. Поворот по EXIF делает браузер; очень большие фото сначала уменьшаем до 2560 px.
+async function readPhoto(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const k = Math.min(1, 2560 / bmp.width);
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k);
+  c.height = Math.round(bmp.height * k);
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close?.();
+  return { canvas: c, img: { w: c.width, h: c.height, data: ctx.getImageData(0, 0, c.width, c.height).data } };
+}
+
+function showOcr(text, ok, canvas, box) {
+  const panel = $("ocrResult");
+  panel.hidden = false;
+  panel.classList.toggle("fail", !ok);
+  $("ocrText").textContent = text;
+  const pv = $("ocrPreview");
+  const ctx = pv.getContext("2d");
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, pv.width, pv.height);
+  if (canvas) {
+    // в превью – то место кадра, где модель нашла табло (координаты box даны для кадра не шире 1280 px)
+    const k = canvas.width > 1280 ? canvas.width / 1280 : 1;
+    const [x0, y0, x1, y1] = box ? box.map((v) => v * k) : [0, 0, canvas.width, canvas.height];
+    const s = Math.min(pv.width / (x1 - x0), pv.height / (y1 - y0));
+    const w = (x1 - x0) * s, h = (y1 - y0) * s;
+    ctx.drawImage(canvas, x0, y0, x1 - x0, y1 - y0, (pv.width - w) / 2, (pv.height - h) / 2, w, h);
+  }
+}
+
+function hideOcr() {
+  state.ocr = null;
+  $("ocrResult").hidden = true;
+}
+
+async function onPhoto() {
+  const file = $("photoInput").files[0];
+  $("photoInput").value = "";                 // чтобы то же фото можно было выбрать ещё раз
+  if (!file) return;
+  const btn = $("photoBtn");
+  btn.disabled = true;
+  btn.lastElementChild.textContent = t("photo_busy");
+  await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));   // дать отрисоваться «Распознаю…»
+  try {
+    const [model, photo] = await Promise.all([ocrModel(), readPhoto(file)]);
+    const r = ScaleOCR.recognize(model, photo.img);
+    const threshold = model.conf_threshold ?? 0.9;
+    if (!r.found) {
+      showOcr(t("ocr_nodisplay"), false, photo.canvas, null);
+    } else if (!r.weight || r.weight > 100000 || r.conf < threshold) {
+      showOcr(t("ocr_fail"), false, photo.canvas, r.box);
+    } else {
+      $("grossInput").value = String(r.weight);
+      clearFieldError("gross_kg");
+      recalcNetto();
+      state.ocr = { weight: r.weight, conf: r.conf };
+      showOcr(t("ocr_ok", fmtKg(r.weight), Math.floor(r.conf * 100)), true, photo.canvas, r.box);
+    }
+  } catch {
+    showOcr(t("ocr_error"), false, null, null);
+  } finally {
+    btn.disabled = false;
+    btn.lastElementChild.textContent = t("photo_btn");
+  }
+}
+
 // ---------- Проверка веса (ADR-003, #61) ----------
 // Нетто сегодняшних рейсов машины: и принятые сервером, и ещё не отправленные с телефона.
 function todayNets(vehicleId) {
@@ -323,7 +405,11 @@ async function saveTrip(e) {
 
   const item = {
     id: uuid(),
-    body: { ...body, ...weight, weighed_at: new Date().toISOString() },   // время фиксируется автоматически (ZER-4)
+    body: {
+      ...body, ...weight, weighed_at: new Date().toISOString(),
+      // что распознал ИИ с фото – чтобы видеть, как часто весовщик исправляет модель (мониторинг, ADR-004)
+      ...(state.ocr ? { gross_ocr_kg: state.ocr.weight, ocr_conf: Math.round(state.ocr.conf * 1000) / 1000 } : {}),
+    },   // время фиксируется автоматически (ZER-4)
     vehicle_name: vehicleName,
     field_name: state.fields.find((f) => f.id === body.field_id)?.name,
     status: "pending",
@@ -334,6 +420,7 @@ async function saveTrip(e) {
     await Outbox.put(item);   // сначала на телефон — запись не теряется при пропадании связи
     // Сбрасываем брутто и машину; поле оставляем — машины обычно возят с одного поля подряд
     $("grossInput").value = "";
+    hideOcr();
     document.querySelectorAll('input[name="vehicle"]').forEach((r) => { r.checked = false; });
     state.tareManual = false;
     syncTareFromVehicle();
@@ -407,6 +494,7 @@ function renderTripLog() {
         vehicle_name: x.vehicle_name, field_name: x.field_name,
         net_kg: x.body.gross_kg - x.body.tare_kg,
         weight_confirmed: x.body.weight_confirmed,
+        gross_ocr_kg: x.body.gross_ocr_kg,
       })),
   ].sort((a, b) => a.sortKey.localeCompare(b.sortKey));
 
@@ -414,7 +502,8 @@ function renderTripLog() {
     const badge = r.kind === "pending" ? `<span class="badge pending">${esc(t("pending"))}</span>`
       : r.kind === "rejected" ? `<span class="badge rejected">${esc(t("rejected"))}</span>`
       : r.is_corrected ? `<span class="badge corrected" title="${esc(t("corrected"))}">${esc(t("corrected"))}</span>`
-      : r.weight_confirmed ? `<span class="badge confirmed">${esc(t("wc_confirmed"))}</span>` : "";
+      : r.weight_confirmed ? `<span class="badge confirmed">${esc(t("wc_confirmed"))}</span>`
+      : r.gross_ocr_kg != null ? `<span class="badge confirmed">${esc(t("ocr_badge"))}</span>` : "";
     return `<tr data-id="${r.id}" data-kind="${r.kind}" class="${r.kind}" tabindex="0">
       <td>${i + 1}</td><td>${esc(r.weighed_local)}</td><td>${esc(r.vehicle_name)}</td>
       <td>${esc(r.field_name)}</td><td class="num">${fmtKg(r.net_kg)}${badge}</td></tr>`;
@@ -620,6 +709,8 @@ document.addEventListener("DOMContentLoaded", () => {
   $("fieldSelect").addEventListener("change", () => clearFieldError("field_id"));
   $("grossInput").addEventListener("input", () => { clearFieldError("gross_kg"); recalcNetto(); });
   $("tareInput").addEventListener("input", () => { clearFieldError("tare_kg"); clearFieldError("gross_kg"); recalcNetto(); });
+  $("photoBtn").addEventListener("click", () => $("photoInput").click());
+  $("photoInput").addEventListener("change", onPhoto);
   $("tareEditBtn").addEventListener("click", () => {
     state.tareManual = true;
     syncTareFromVehicle();
