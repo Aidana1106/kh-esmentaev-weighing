@@ -67,6 +67,11 @@
     return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
   }
 
+  function isLoose(r, g, b) {
+    const gb = Math.max(g, b);
+    return r > 70 && r - gb > 45 && r * 5 > gb * 7;
+  }
+
   function isLit(r, g, b) {
     const gb = Math.max(g, b);
     return r > 100 && r - gb > 70 && r * 5 > gb * 8;
@@ -88,6 +93,29 @@
     ys.sort((a, b) => a - b);
     let x0 = percentile(xs, 1), x1 = percentile(xs, 99), y0 = percentile(ys, 2), y1 = percentile(ys, 98);
     const h = Math.max(y1 - y0, 4);
+    // в той же полосе расширяем рамку влево/вправо по бледно-красным столбцам (блик, пересвет)
+    const by0 = Math.trunc(y0), by1 = Math.min(small.h - 1, Math.trunc(y1)), band = [];
+    for (let x = 0; x < small.w; x++) {
+      let n = 0;
+      for (let y = by0; y <= by1; y++) {
+        const i = (y * small.w + x) * 4;
+        if (isLoose(small.data[i], small.data[i + 1], small.data[i + 2])) n++;
+      }
+      band.push(n >= 2);
+    }
+    const gap = Math.trunc(h);
+    for (let i = Math.trunc(x0); ;) {
+      let nxt = -1;
+      for (let j = i - 1; j > Math.max(-1, i - 1 - gap); j--) if (band[j]) { nxt = j; break; }
+      if (nxt < 0) break;
+      i = nxt; x0 = Math.min(x0, i);
+    }
+    for (let i = Math.trunc(x1); ;) {
+      let nxt = -1;
+      for (let j = i + 1; j < Math.min(band.length, i + 1 + gap); j++) if (band[j]) { nxt = j; break; }
+      if (nxt < 0) break;
+      i = nxt; x1 = Math.max(x1, i);
+    }
     x0 -= 1.0 * h; x1 += 1.0 * h; y0 -= 0.3 * h; y1 += 0.3 * h;
     x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(small.w, x1); y1 = Math.min(small.h, y1);
     return [Math.round(x0 / k), Math.round(y0 / k), Math.round(x1 / k), Math.round(y1 / k)];

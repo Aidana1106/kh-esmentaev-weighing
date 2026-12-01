@@ -32,8 +32,17 @@ def lit_mask(rgb: np.ndarray) -> np.ndarray:
     return (r > 100) & (r - gb > 70) & (r * 5 > gb * 8)   # r > 1,6·gb: отсекает коричневые и бежевые стены
 
 
+def loose_mask(rgb: np.ndarray) -> np.ndarray:
+    """Слабее lit_mask: бледные и засвеченные цифры (блик, пересвет)."""
+    r = rgb[..., 0].astype(np.int16)
+    gb = np.maximum(rgb[..., 1], rgb[..., 2]).astype(np.int16)
+    return (r > 70) & (r - gb > 45) & (r * 5 > gb * 7)   # r > 1,4·gb: бледно-розовое, но не коричневая стена
+
+
 def locate(img: Image.Image) -> tuple[int, int, int, int] | None:
-    """Прямоугольник с цифрами (x0, y0, x1, y1) в координатах исходного кадра или None."""
+    """Прямоугольник с цифрами (x0, y0, x1, y1) в координатах исходного кадра или None.
+    1) ярко-красные пиксели → ядро; 2) в той же полосе по высоте расширяем влево/вправо, пока рядом
+    есть хотя бы бледно-красные столбцы (иначе при блике крайние цифры отрезались бы)."""
     img = img.convert("RGB")
     k = LOCATE_W / img.width
     small = np.asarray(img.resize((LOCATE_W, max(1, jsround(img.height * k))), Image.BOX))
@@ -43,6 +52,22 @@ def locate(img: Image.Image) -> tuple[int, int, int, int] | None:
     x0, x1 = np.percentile(xs, [1, 99])
     y0, y1 = np.percentile(ys, [2, 98])
     h = max(y1 - y0, 4)
+    band = loose_mask(small[int(y0):min(small.shape[0] - 1, int(y1)) + 1]).sum(0) >= 2   # столбцы с красным
+    gap = int(h)
+    i = int(x0)
+    while True:                                  # влево
+        nxt = [j for j in range(i - 1, max(-1, i - 1 - gap), -1) if band[j]]
+        if not nxt:
+            break
+        i = nxt[0]
+        x0 = min(x0, i)
+    i = int(x1)
+    while True:                                  # вправо
+        nxt = [j for j in range(i + 1, min(len(band), i + 1 + gap)) if band[j]]
+        if not nxt:
+            break
+        i = nxt[0]
+        x1 = max(x1, i)
     x0, x1 = x0 - 1.0 * h, x1 + 1.0 * h    # с запасом: иначе крайняя цифра обрезается
     y0, y1 = y0 - 0.3 * h, y1 + 0.3 * h
     x0, y0 = max(0, x0), max(0, y0)

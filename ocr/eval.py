@@ -3,6 +3,8 @@
 Наборы:
   real  – настоящие фото табло, ocr/photos/<вес>_<n>.jpg; эталон – имя файла (снимала команда, не модель)
   synth – 300 сгенерированных кадров, которых модель не видела при обучении (другие seed)
+  hf    – чужой синтетический набор MiXaiLL76/7SEG_OCR (Hugging Face, MIT): другой генератор, другие цвета.
+          Берём записи только из цифр и точек; эталон – цифры подряд (точку не читаем, как на нашем табло)
 Подходы:
   decode7  – без ИИ: классический декодер 7 сегментов (ocr/baseline.py)
   tesseract – открытый OCR Tesseract 5
@@ -41,14 +43,37 @@ VLM_PROMPT = ("This is a photo of a truck scale display with red seven-segment d
               'Answer only JSON: {"digits": "<digits only>"}')
 
 
-def datasets(n_synth: int) -> dict[str, list[tuple[str, Image.Image, str]]]:
+HF_URL = "https://huggingface.co/api/datasets/MiXaiLL76/7SEG_OCR/parquet/default/train"
+
+
+def hf_dataset(n: int) -> list[tuple[str, Image.Image, str]]:
+    import pandas as pd  # только для этого набора
+
+    files = requests.get(HF_URL, timeout=60).json()
+    df = pd.concat([pd.read_parquet(io.BytesIO(requests.get(u, timeout=300).content)) for u in files])
+    out = []
+    for i, row in df.reset_index(drop=True).iterrows():
+        text = str(row["text"])
+        if not text or any(c not in "0123456789." for c in text) or not any(c.isdigit() for c in text):
+            continue
+        img = Image.open(io.BytesIO(row["image"]["bytes"]))
+        out.append((f"hf_{i:04d}", load(img), normalize_label(text.replace(".", ""))))
+        if len(out) >= n:
+            break
+    return out
+
+
+def datasets(n_synth: int, n_hf: int = 0) -> dict[str, list[tuple[str, Image.Image, str]]]:
     real = [(p.name, load(Image.open(p)), normalize_label(p.stem))
             for p in sorted((HERE / "photos").iterdir()) if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
     synth = []
     for i in range(n_synth):
         img, text = sample(random.Random(50_000_000 + i))
         synth.append((f"synth_{i:03d}", img, text))
-    return {"real": real, "synth": synth}
+    data = {"real": real, "synth": synth}
+    if n_hf:
+        data["hf"] = hf_dataset(n_hf)
+    return data
 
 
 def make_cnn():
@@ -97,8 +122,9 @@ def main() -> None:
     ap.add_argument("--vlm", action="store_true")
     ap.add_argument("--synth", type=int, default=300)
     ap.add_argument("--vlm-synth", type=int, default=40, help="сколько синтетических кадров давать VLM (медленно)")
+    ap.add_argument("--hf", type=int, default=0, help="сколько кадров взять из MiXaiLL76/7SEG_OCR")
     a = ap.parse_args()
-    data = datasets(a.synth)
+    data = datasets(a.synth, a.hf)
     approaches = {"decode7": decode7, "tesseract": tesseract, "cnn": make_cnn()}
     if a.vlm:
         approaches["vlm"] = vlm
@@ -107,7 +133,7 @@ def main() -> None:
            "sizes": {k: len(v) for k, v in data.items()}, "results": {}}
     for name, fn in approaches.items():
         for ds, items in data.items():
-            if name == "vlm" and ds == "synth":
+            if name == "vlm" and ds in ("synth", "hf"):
                 items = items[: a.vlm_synth]
             if not items:
                 continue
