@@ -41,7 +41,11 @@ def main() -> None:
     answered = sum(1 for c, _ in rows if c >= best)
     correct = sum(1 for c, ok in rows if c >= best and ok)
     meta = json.loads(MODEL_JSON_PATH.read_text())
-    meta.update(conf_threshold=best, calibration={
+    # второй порог – «подсказка»: вес показывается, но подставляется только по нажатию весовщика
+    sug = [ok for c, ok in rows if c >= 0.9]
+    meta.update(conf_threshold=best, suggest_threshold=0.9, calibration={
+        "suggest": {"threshold": 0.9, "answered": round(len(sug) / n, 3),
+                    "confident_errors": round(sum(not ok for ok in sug) / n, 4)},
         "n": n, "threshold": best, "answered": round(answered / n, 3), "exact": round(correct / n, 3),
         "confident_errors": round((answered - correct) / n, 4), "all_exact_no_threshold": round(
             sum(ok for _, ok in rows) / n, 3)})
