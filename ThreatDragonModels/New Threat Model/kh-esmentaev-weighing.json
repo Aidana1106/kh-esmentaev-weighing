@@ -1,0 +1,832 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Весовая КХ «Есментаев»",
+    "owner": "Айдана",
+    "description": "Веб-приложение (PWA) для учёта рейсов взвешивания на весовой хозяйства: ввод с телефона, работа без интернета, ввод веса с фото табло, бэкенд FastAPI и PostgreSQL на сервере Oracle Cloud.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Схема потоков данных MVP",
+        "diagramType": "STRIDE",
+        "placeholder": "Новая диаграмма STRIDE",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 230,
+              "y": 60
+            },
+            "size": {
+              "width": 380,
+              "height": 520
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Устройство пользователя (браузер, телефон)"
+              },
+              "body": {
+                "fill": "transparent",
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "5 5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "97ad1a28-b7f4-4426-966d-90fc3fa8faf3",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Устройство пользователя (браузер, телефон)",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 780,
+              "y": 60
+            },
+            "size": {
+              "width": 860,
+              "height": 520
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Сервер (Oracle Cloud, docker compose)"
+              },
+              "body": {
+                "fill": "transparent",
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "5 5"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "be651210-e5d5-4d49-bb14-90406b681a0b",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Сервер (Oracle Cloud, docker compose)",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 180
+            },
+            "size": {
+              "width": 140,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Весовщик"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "26351273-64c0-42c2-b971-f35d64995aaa",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Весовщик",
+              "description": "Вводит рейсы с телефона, фотографирует табло",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isTrustBoundary": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 440
+            },
+            "size": {
+              "width": 140,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Руководитель хозяйства"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "131517bd-b16c-485b-9734-1cb99f21a715",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Руководитель хозяйства",
+              "description": "Смотрит рейсы и отчёты",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isTrustBoundary": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 340,
+              "y": 130
+            },
+            "size": {
+              "width": 130,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "PWA (форма рейса)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "faedb69c-e65e-420f-a171-4664aaac155a",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "PWA (форма рейса)",
+              "description": "Веб-приложение на чистом JS, Service Worker, ставится на телефон",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "870f37c9-b88f-4c9c-8c9f-8677a6dcf211",
+                  "title": "Подмена времени рейса на телефоне",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Время рейса берётся с телефона. Если часы сбиты или изменены, запись получит неверное время.",
+                  "mitigation": "Сервер отклоняет время из будущего (ADR-002). Время из прошлого принимается, иначе нельзя принять офлайн-рейсы. Остаточный риск.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 340,
+              "y": 330
+            },
+            "size": {
+              "width": 130,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Чтение веса с фото табло (нейросеть)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "b45f8673-d6f9-48a8-8625-dfb6effde5b4",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Чтение веса с фото табло (нейросеть)",
+              "description": "Маленькая CNN в браузере, фото не уходит на сервер",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "749ac828-6215-416c-9fd9-6c1d56d2526d",
+                  "title": "Неверный вес, прочитанный с фото",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Нейросеть может ошибиться или её можно обмануть чужим/подделанным фото табло, вес подставится в рейс.",
+                  "mitigation": "Два порога уверенности, при сомнении просим ввести вручную; вес сохраняет весовщик; в рейсе хранится, что прочитала модель (gross_ocr_kg, ocr_conf) (ADR-004).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 340,
+              "y": 480
+            },
+            "size": {
+              "width": 130,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Очередь рейсов (IndexedDB)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "1a56aeed-f013-49b7-9aea-ac41ced01de5",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "Очередь рейсов (IndexedDB)",
+              "description": "Рейсы, ожидающие отправки при пропавшей связи",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "3d32fd0f-4034-4a9a-ac1a-e6ec32152d40",
+                  "title": "Чтение или правка очереди рейсов на украденном телефоне",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Данные в IndexedDB не зашифрованы, человек с доступом к телефону может прочитать или изменить неотправленные рейсы.",
+                  "mitigation": "Данные рейсов не содержат паролей. Можно рассмотреть блокировку экрана на телефоне весовщика.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 820,
+              "y": 250
+            },
+            "size": {
+              "width": 130,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Caddy (HTTPS, обратный прокси)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "6a0893b4-8a4f-45b1-b27e-a55d5add7005",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Caddy (HTTPS, обратный прокси)",
+              "description": "Принимает HTTPS из интернета, выдаёт сертификат",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "9ff4d8a8-71a8-4917-86c7-adcecf4a2286",
+                  "title": "Перебор пароля / DoS на входе",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Вход открыт из интернета, можно перебирать пароли или забивать сервер запросами.",
+                  "mitigation": "Ограничение числа попыток входа и лимит запросов на Caddy или в приложении (проверить, сделано ли).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1070,
+              "y": 250
+            },
+            "size": {
+              "width": 130,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Бэкенд FastAPI"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "cff69019-9e92-43ed-96e6-fcb106458d16",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Бэкенд FastAPI",
+              "description": "REST + JSON, авторизация, бизнес-правила, проверка веса",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "b9304b7d-f509-4f9d-9f36-32958c6714f3",
+                  "title": "Кража сессии (cookie)",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Злоумышленник с украденной cookie выдаёт себя за весовщика.",
+                  "mitigation": "HttpOnly-cookie, токен в БД хранится только в виде хэша, HTTPS через Caddy (ADR-002). Срок сессии 30 дней: при потере телефона нужен отзыв сессии.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "c1512c0a-674f-4df1-b1ed-69c00b6c6b60",
+                  "title": "Дубль рейса при повторной отправке",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "При пропаже связи рейс отправляется повторно, возможны дубли или спор «я это не записывал».",
+                  "mitigation": "id рейса это UUID с телефона, PUT /api/trips/{uuid} идемпотентен (ADR-002).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1380,
+              "y": 270
+            },
+            "size": {
+              "width": 140,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "PostgreSQL 16"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "d859670b-80d8-4332-8fd2-a2e0a659d518",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "PostgreSQL 16",
+              "description": "Рейсы, пользователи, хэши сессий",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "f566d005-f069-401c-8fd6-ab17767f283b",
+                  "title": "Утечка БД или резервных копий",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Доступ к серверу или копиям даёт все рейсы и данные пользователей, включая хэши сессий.",
+                  "mitigation": "Закрытый порт БД, пароли и ключи вне репозитория (.env в .gitignore, gitleaks в CI), шифрование и ограничение доступа к резервным копиям.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Ввод рейса, фото табло",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "5cd38a10-c8e3-4583-bf84-0c23027e7be7",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "text": {
+                    "text": "Ввод рейса, фото табло"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "26351273-64c0-42c2-b971-f35d64995aaa"
+            },
+            "target": {
+              "cell": "faedb69c-e65e-420f-a171-4664aaac155a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Просмотр рейсов и отчётов",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "11bfa9a5-00ca-4d67-9dea-66a0f509b959",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "text": {
+                    "text": "Просмотр рейсов и отчётов"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "131517bd-b16c-485b-9734-1cb99f21a715"
+            },
+            "target": {
+              "cell": "faedb69c-e65e-420f-a171-4664aaac155a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Фото табло / вес и уверенность",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "c5144bb1-f829-4bc6-a967-6fe89b18fe36",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "text": {
+                    "text": "Фото табло / вес и уверенность"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "faedb69c-e65e-420f-a171-4664aaac155a"
+            },
+            "target": {
+              "cell": "b45f8673-d6f9-48a8-8625-dfb6effde5b4"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Очередь рейсов",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "id": "ec0f872c-3bd5-4fd0-95d7-f4750537582d",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "text": {
+                    "text": "Очередь рейсов"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "faedb69c-e65e-420f-a171-4664aaac155a"
+            },
+            "target": {
+              "cell": "1a56aeed-f013-49b7-9aea-ac41ced01de5"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS: PUT /api/trips/{uuid}, cookie сессии",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "8151df91-5b2a-437b-be49-351eeeb786b6",
+                  "title": "Перехват или подмена трафика в сети",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Трафик идёт по публичному интернету, его можно перехватить или подменить.",
+                  "mitigation": "Только HTTPS (Caddy с сертификатом), cookie HttpOnly.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "e2ae72e1-26e4-4b4c-8439-6ca4036b67d3",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "text": {
+                    "text": "HTTPS: PUT /api/trips/{uuid}, cookie сессии"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "faedb69c-e65e-420f-a171-4664aaac155a"
+            },
+            "target": {
+              "cell": "6a0893b4-8a4f-45b1-b27e-a55d5add7005"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP внутри docker-сети",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP",
+              "threats": []
+            },
+            "id": "03af5da2-16a3-4ab6-8c74-9fb48aff4a4f",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "text": {
+                    "text": "HTTP внутри docker-сети"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "6a0893b4-8a4f-45b1-b27e-a55d5add7005"
+            },
+            "target": {
+              "cell": "cff69019-9e92-43ed-96e6-fcb106458d16"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL-запросы (psycopg)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": []
+            },
+            "id": "7eb00b6d-5b86-4e88-a02b-8cd642cfec26",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": {
+                  "text": {
+                    "text": "SQL-запросы (psycopg)"
+                  }
+                }
+              }
+            ],
+            "source": {
+              "cell": "cff69019-9e92-43ed-96e6-fcb106458d16"
+            },
+            "target": {
+              "cell": "d859670b-80d8-4332-8fd2-a2e0a659d518"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 8
+  }
+}
