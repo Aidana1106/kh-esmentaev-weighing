@@ -18,6 +18,8 @@
 | 11 | Тестирование, UAT, postmortem, runbook | [ЛЗ 11](ЛЗ%2011.%20Качество,%20приёмка,%20эксплуатация.docx) | [стратегия](../testing/test-strategy.md), [UAT](../testing/uat.md), [INC-1](../postmortems/INC-1.md), [runbook](../runbooks/app-not-responding.md), Uptime Kuma – [compose](../../kh-weighing/deploy/docker-compose.monitoring.yml) |
 | 12 | ИИ-функция: evals, стоимость, риски | [проверка веса](ЛЗ%2012.%20ИИ-функция%201%20–%20проверка%20веса.docx), [вес с фото табло](ЛЗ%2012.%20ИИ-функция%202%20–%20вес%20с%20фото%20табло.docx) | [evals/](../../evals/README.md), [ocr/](../../ocr/README.md), [ADR-003](../adr/ADR-003-ai-weight-check.md), [ADR-004](../adr/ADR-004-scale-photo-ai.md) |
 | 13 | ИИ-ассистент PM | [ЛЗ 13](ЛЗ%2013.%20ИИ%20как%20инструмент%20PM%20–%20статус-отчёт.docx) | [скрипт](../../scripts/pm_report/), [отчёты и журнал проверки](../pm-report/), [status-report.yml](../../.github/workflows/status-report.yml) |
+| 14 | WSJF, дашборд, статус-отчёт, разговор со спонсором, управление изменениями | [ЛЗ 14](ЛЗ%2014.%20Приоритизация%20портфеля%20и%20статус-отчёт.docx) | [WSJF и статус-отчёт](../portfolio/lz14-portfolio-status.md), [дашборд](../../scripts/dashboard/app.py) |
+| 15 | Защита, прогноз против факта, уроки, собеседование | [ЛЗ 15](ЛЗ%2015.%20Защита%20проекта,%20уроки,%20собеседование.docx) | [уроки и портфолио](../portfolio/lz15-defense-lessons.md) |
 
 Решения проекта – [docs/adr](../adr): ADR-001 модель поставки, ADR-002 стек и офлайн, ADR-003 проверка веса без ИИ,
 ADR-004 вес с фото табло (нейросеть на телефоне).
