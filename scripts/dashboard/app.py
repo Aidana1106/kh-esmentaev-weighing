@@ -67,14 +67,13 @@ with sponsor:
     st.subheader("Вехи (ЛЗ 5)")
     st.dataframe(pd.DataFrame(plan.MILESTONES), hide_index=True, use_container_width=True)
 
-    c1, c2 = st.columns(2)
-    with c1:
-        st.subheader("Внешние зависимости")
+    if True:
+        st.subheader("Внешние зависимости (ЛЗ 5)")
         dep = pd.DataFrame(plan.DEPENDENCIES)
         dep["Просрочено, дн."] = [max(0, (TODAY - date.fromisoformat(d)).days) if s != "выполнена" else 0
                                   for d, s in zip(dep["Срок"], dep["Статус"])]
         st.dataframe(dep, hide_index=True, use_container_width=True)
-    with c2:
+    if True:
         st.subheader("Топ-5 рисков (ЛЗ 7)")
         st.dataframe(pd.DataFrame(plan.RISKS), hide_index=True, use_container_width=True)
 
@@ -102,6 +101,22 @@ with team:
     k1.metric("Задач всего", len(tasks))
     k2.metric("Открыто", int((tasks["Состояние"] == "open").sum()))
     k3.metric("Throughput, задач в неделю (среднее)", f"{full.mean():.2f}".replace(".", ","))
+
+    st.subheader("Время цикла и WIP")
+    lt = (pd.to_datetime(closed["Закрыта"]) - pd.to_datetime(closed["Создана"])).dt.days
+    board = pd.read_csv(ROOT / "docs/labs/ЛЗ 09. Выгрузка доски.csv", encoding="utf-8-sig",
+                        parse_dates=["Взята в работу", "Готово"])
+    b = board.dropna(subset=["Взята в работу", "Готово"])
+    ct = (b["Готово"] - b["Взята в работу"]).dt.days
+    days = pd.date_range(b["Взята в работу"].min(), b["Готово"].max())
+    wip = [((b["Взята в работу"] <= d) & (b["Готово"] > d)).sum() for d in days]
+    f1, f2, f3, f4 = st.columns(4)
+    f1.metric("Время выполнения, среднее", f"{lt.mean():.1f}".replace(".", ",") + " дн.", help="от создания задачи до закрытия, GitHub")
+    f2.metric("Время выполнения, p85", f"{lt.quantile(.85):.1f}".replace(".", ",") + " дн.")
+    f3.metric("Время цикла, среднее / p85", f"{ct.mean():.1f} / {ct.quantile(.85):.1f}".replace(".", ",") + " дн.",
+              help=f"от «взята в работу» до «готово», {len(b)} задач спринтов 1–2 (выгрузка доски ЛЗ 9)")
+    f4.metric("Средний WIP", f"{sum(wip) / len(wip):.1f}".replace(".", ","), help="спринты 1–2, выгрузка доски ЛЗ 9")
+    st.caption("Даты «взята в работу» вели только в спринтах 1–2 (до 03.11), поэтому время цикла и WIP – по ним.")
 
     st.subheader("DORA (scripts/dora.py)")
     s = pd.read_csv(ROOT / "docs/dora/summary.csv", encoding="utf-8-sig").set_index("Метрика")["Значение"]
